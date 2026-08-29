@@ -2,7 +2,7 @@
 // main.dart
 //
 // App entry point. Wraps the entire widget tree in ProviderScope so that
-// Riverpod can manage state globally. Runs WeatherDisasterApp.
+// Riverpod can manage state globally. Runs AegisApp.
 // ============================================================================
 
 import 'package:flutter/material.dart';
@@ -19,18 +19,18 @@ void main() {
     // ProviderScope is the root of all Riverpod providers.
     // Every ConsumerWidget below this node can watch/read providers.
     const ProviderScope(
-      child: WeatherDisasterApp(),
+      child: AegisApp(),
     ),
   );
 }
 
-class WeatherDisasterApp extends StatelessWidget {
-  const WeatherDisasterApp({super.key});
+class AegisApp extends StatelessWidget {
+  const AegisApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'SIH 2026 — Weather & Disaster',
+      title: 'Aegis',
       debugShowCheckedModeBanner: false,
 
       // ── Theme ──────────────────────────────────────────────────────────────

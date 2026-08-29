@@ -29,7 +29,7 @@ class HomeScreen extends ConsumerWidget {
       appBar: AppBar(
         backgroundColor: isEmergency ? Colors.red.shade900 : null,
         title: Text(
-          isEmergency ? '🚨 EMERGENCY MODE' : '🌤 Weather Dashboard',
+          isEmergency ? '🚨 EMERGENCY MODE' : '🛡️ Aegis',
           style: TextStyle(
             fontWeight: FontWeight.bold,
             color: isEmergency ? Colors.white : null,

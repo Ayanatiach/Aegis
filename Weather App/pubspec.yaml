@@ -1,5 +1,5 @@
-name: weather_disaster_app
-description: A dual-state Weather & Disaster Management prototype for SIH 2026.
+name: aegis
+description: Aegis — A dual-state Weather & Disaster Management app for SIH 2026.
 publish_to: 'none'
 
 version: 1.0.0+1
