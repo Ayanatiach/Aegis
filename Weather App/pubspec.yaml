@@ -1,0 +1,35 @@
+name: weather_disaster_app
+description: A dual-state Weather & Disaster Management prototype for SIH 2026.
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # ─── State Management ────────────────────────────────────────────────────────
+  flutter_riverpod: ^2.5.1
+
+  # ─── Networking ──────────────────────────────────────────────────────────────
+  http: ^1.2.1
+
+  # ─── Device Location ─────────────────────────────────────────────────────────
+  geolocator: ^12.0.0
+
+  # ─── Runtime Permissions (Android + iOS) ─────────────────────────────────────
+  permission_handler: ^11.3.1
+
+  # ─── Icons ───────────────────────────────────────────────────────────────────
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

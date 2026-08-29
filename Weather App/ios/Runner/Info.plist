@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  ios/Runner/Info.plist
+  ─────────────────────
+  iOS requires these NSLocationWhen/AlwaysUsageDescription keys to be present
+  in Info.plist BEFORE the geolocator plugin can show the OS permission dialog.
+
+  Without these keys the app will crash with:
+    "This app has attempted to access privacy-sensitive data without a usage
+     description. The app's Info.plist must contain the key."
+
+  Add these inside the existing <dict> tag in your Runner/Info.plist file.
+  (The Flutter CLI creates this file when you run `flutter create`.)
+-->
+<plist version="1.0">
+<dict>
+    <!-- ─── Standard Flutter keys (keep existing ones) ─────────────────── -->
+    <key>CFBundleDevelopmentRegion</key>
+    <string>$(DEVELOPMENT_LANGUAGE)</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleIdentifier</key>
+    <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>weather_disaster_app</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>$(FLUTTER_BUILD_NAME)</string>
+    <key>CFBundleSignature</key>
+    <string>????</string>
+    <key>CFBundleVersion</key>
+    <string>$(FLUTTER_BUILD_NUMBER)</string>
+    <key>LSRequiresIPhoneOS</key>
+    <true/>
+    <key>UILaunchStoryboardName</key>
+    <string>LaunchScreen</string>
+    <key>UIMainStoryboardFile</key>
+    <string>Main</string>
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+    <key>UISupportedInterfaceOrientations~ipad</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationPortraitUpsideDown</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+    <key>CADisableMinimumFrameDurationOnPhone</key>
+    <true/>
+    <key>UIApplicationSupportsIndirectInputEvents</key>
+    <true/>
+
+    <!-- ─── REQUIRED: Location Permission Descriptions ──────────────────
+         iOS 14+ requires a description for EACH type of location access.
+         The text appears in the OS permission dialog that the user sees.
+         Customize the strings to match your app context.
+    ─────────────────────────────────────────────────────────────────── -->
+
+    <!--
+      NSLocationWhenInUseUsageDescription
+      ────────────────────────────────────
+      Used by: Geolocator.requestPermission() (LocationPermission.whileInUse)
+      Shown when: App requests location while it's in the foreground.
+      REQUIRED for basic GPS functionality.
+    -->
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>This app uses your GPS location to fetch real-time local weather data and check for nearby disaster alerts.</string>
+
+    <!--
+      NSLocationAlwaysAndWhenInUseUsageDescription
+      ─────────────────────────────────────────────
+      Used by: Geolocator.requestPermission() (LocationPermission.always)
+      Shown when: App requests background location access.
+      REQUIRED if you want to check for disaster zones while app is in background.
+    -->
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>This app uses background location to alert you if you enter a geo-fenced disaster zone, even when the app is not open.</string>
+
+    <!--
+      NSLocationAlwaysUsageDescription
+      ──────────────────────────────────
+      Legacy key for iOS 10 and earlier — still recommended to include
+      for maximum compatibility.
+    -->
+    <key>NSLocationAlwaysUsageDescription</key>
+    <string>Background location is used to monitor active disaster zones and send emergency alerts when you are at risk.</string>
+
+</dict>
+</plist>

@@ -1,0 +1,82 @@
+<!--
+  android/app/src/main/AndroidManifest.xml
+  ─────────────────────────────────────────
+  Android requires <uses-permission> tags declared in AndroidManifest.xml
+  before the geolocator plugin can request GPS at runtime.
+
+  Without these, the runtime permission request will fail silently and
+  LocationService.getCurrentPosition() will throw a LocationException.
+
+  Key differences from iOS:
+    - ACCESS_FINE_LOCATION   → Precise GPS (best for disaster tracking)
+    - ACCESS_COARSE_LOCATION → Network-based approximate location (fallback)
+    - INTERNET               → Required for the Open-Meteo HTTP call
+    - ACCESS_BACKGROUND_LOCATION → Only needed for Android 10+ background checks
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- ─── Location Permissions ────────────────────────────────────────────
+         ACCESS_FINE_LOCATION uses GPS hardware for precise coordinates.
+         ACCESS_COARSE_LOCATION is a fallback using WiFi/cell towers.
+         Both are needed for geolocator on Android.
+    ────────────────────────────────────────────────────────────────────── -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <!--
+      ACCESS_BACKGROUND_LOCATION
+      ───────────────────────────
+      Required on Android 10 (API 29)+ to check GPS while app is in background.
+      Comment this out if you only need foreground location for the prototype.
+      NOTE: Google Play Store requires extra justification for this permission
+      in a production release.
+    -->
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+
+    <!-- ─── Network Permission ───────────────────────────────────────────────
+         Required for HTTP calls to Open-Meteo and Supabase.
+    ────────────────────────────────────────────────────────────────────── -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:label="Weather &amp; Disaster"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher"
+        android:enableOnBackInvokedCallback="true">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <!-- Specifies an Android theme to apply to this Activity as soon
+                 as the Android process has started. This theme is visible to
+                 the user while the Flutter UI initializes. -->
+            <meta-data
+                android:name="io.flutter.embedding.android.NormalTheme"
+                android:resource="@style/NormalTheme" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <!-- Don't delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+
+    <!-- Required to query activities if the target SDK is 30 (Android 11). -->
+    <!-- https://goo.gl/54Cr44 -->
+    <queries>
+        <!-- Used by url_launcher (when you add it for calling 112) -->
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+        </intent>
+    </queries>
+
+</manifest>
